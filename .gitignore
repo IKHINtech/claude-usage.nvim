@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Runtime/private data and local tooling
+.env
+.env.*
+*.jsonl
+*.log
+*.pem
+*.key
+.claude/
+.claude-*/
+cache/
+dist/
+*.zip
+*.tar.gz
+*.swp
+.vscode/
+.idea/
+lazy-lock.json

@@ -1,0 +1,50 @@
+name: Neovim compatibility
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        neovim: ["v0.10.4", "stable"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Jakarta
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          version: ${{ matrix.neovim }}
+          neovim: true
+      - name: Versions
+        run: |
+          nvim --version
+          python3 --version
+      - name: Source index preflight
+        run: python3 scripts/preflight.py
+      - name: Python bridge tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Lua regression tests
+        run: |
+          for test in tests/test_*.lua; do
+            nvim --headless -u NONE -l tests/standalone.lua "$test"
+          done
+      - name: Real Neovim integration
+        run: nvim --headless -u NONE -l tests/headless.lua
+      - name: Fetch real plugin manager and statusline
+        run: |
+          git clone --depth 1 --branch stable https://github.com/folke/lazy.nvim.git "$RUNNER_TEMP/claude-test-lazy"
+          git clone --depth 1 https://github.com/nvim-lualine/lualine.nvim.git "$RUNNER_TEMP/claude-test-lualine"
+          echo "CLAUDE_USAGE_TEST_LAZY=$RUNNER_TEMP/claude-test-lazy" >> "$GITHUB_ENV"
+          echo "CLAUDE_USAGE_TEST_LUALINE=$RUNNER_TEMP/claude-test-lualine" >> "$GITHUB_ENV"
+      - name: Real lazy.nvim and Lualine
+        run: nvim --headless -u NONE -l tests/lazy_headless.lua

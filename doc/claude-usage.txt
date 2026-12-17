@@ -1,0 +1,86 @@
+*claude-usage.txt*       Claude Usage for Neovim (v1.0.0)
+
+1. SETUP                                              *claude-usage-setup*
+
+  require("claude-usage").setup({
+    refresh_interval = 30,
+    stale_after = 900,
+    scanner = { max_line_bytes = 8 * 1024 * 1024 },
+    room = { enabled = true, persist = true, animate = true, theme = "orbit" },
+    dashboard = {
+      style = "float", width = 52, height = 29,
+      sidebar_width = 40, side = "right",
+      border = "rounded", unicode = true,
+    },
+  })
+
+Requires Neovim 0.10+. Python 3.8+ is needed only for the optional Claude
+Code statusLine bridge. Run :ClaudeUsageSetup to obtain the JSON property
+to merge manually into Claude's existing settings.json.
+
+2. COMMANDS                                        *claude-usage-commands*
+
+:ClaudeUsage           Open configured dashboard.
+:ClaudeUsageAccounts   Show profile/workspace panel.
+:ClaudeUsageAccount [name]    Pick monitoring profile.
+:ClaudeUsageWorkspace [path] Pick workspace (all/cwd/name/path).
+:ClaudeUsageForecast   Open forecast and daily target.
+:ClaudeUsageAgents     Open local crew monitor.
+:ClaudeUsageRoom       Open Orbit Room and profile progress.
+:ClaudeUsageAnalytics  Open analytics (seven local days).
+:ClaudeUsageFloat      Open floating dashboard.
+:ClaudeUsageSidebar    Open docked sidebar.
+:ClaudeUsageToggle     Toggle dashboard.
+:ClaudeUsageClose      Close dashboard.
+:ClaudeUsageSummary    Show notification summary.
+:ClaudeUsageRefresh    Refresh data.
+:ClaudeUsageReindex    Rebuild the local transcript index.
+:ClaudeUsageSetup      Show Claude statusLine configuration.
+:ClaudeUsageHealth     Diagnose setup and scanning.
+:checkhealth claude-usage  Native Neovim diagnostics.
+
+3. DASHBOARD                                      *claude-usage-dashboard*
+
+1          Usage
+2          Hourly analytics
+3          Seven-day analytics
+4          Model breakdown
+5          Project breakdown
+6/g        Agent crew monitor
+7/f        Forecast and alerts
+8          Profile/workspace panel
+9          Orbit Room
+p          Profile picker
+w          Workspace picker
+a          Toggle weekly analytics
+r          Refresh
+s          Switch float/sidebar
+q / Esc    Close
+h          Health
+?          Help
+
+~ indicates stale data. Unavailable or expired quota is not treated as zero.
+Local daily token totals count input, output, cache creation and cache read.
+The reset countdown is computed locally. It does not initiate API requests.
+
+4. ORBIT ROOM                                        *claude-usage-room*
+
+Room activity is scoped to the workspace and inferred from recent logs.
+XP is profile-wide: 10 per active local date, +5 per date with a confirmed
+linked agent completion, maximum 15/day. Levels advance each 50 XP.
+XP/streaks/achievements use a rolling 365-day history and may decrease.
+The room can be disabled, animated or themed ("orbit" / "minimal").
+Progress is saved in room-progress.json; room.persist=false is memory-only.
+No prompts or agent IDs are stored in this file.
+
+5. HARDENING                                        *claude-usage-hardening*
+
+Malformed or oversized JSONL rows and I/O errors mark the scan partial.
+Maximum line size defaults to 8 MiB. Partial lines are kept until newline.
+Use :ClaudeUsageReindex to recover from transcript rewrites.
+The room progress file uses an exclusive directory lock for writers.
+If a crash leaves .room-progress.lock, close all Nvim processes using the
+cache before removing the empty lock directory. Forecast history still
+uses atomic last-writer-wins persistence.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible plugin problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include real transcripts, credentials, account settings or private paths. Sanitize any logs.
+  - type: input
+    id: environment
+    attributes:
+      label: Neovim version, OS, plugin manager, plugin commit/tag
+      placeholder: Neovim 0.10.4, Linux, LazyVim, main@commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide minimal configuration and steps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized health output or error
+      render: text
