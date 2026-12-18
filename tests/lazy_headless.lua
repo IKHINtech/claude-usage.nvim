@@ -40,7 +40,7 @@ assert(vim.fn.exists(":ClaudeUsageRoom") == 2, "lazy.nvim did not register Claud
 
 vim.cmd("ClaudeUsageRoom")
 local core = require("claude-usage")
-assert(core.version == "1.0.0")
+assert(core.version == "1.1.0")
 assert(vim.wait(10000, function()
 	return core.get().updated_at ~= nil and not core.get().running
 end, 20))

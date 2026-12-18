@@ -70,10 +70,30 @@ function M.render(state,opts)
   elseif state.running then add("Scanning local transcripts...","ClaudeUsageWarning")
   elseif state.updated_at then add("Local scan: "..os.date("%H:%M:%S",state.updated_at),"ClaudeUsageMuted")
   else add("Waiting for local scan","ClaudeUsageMuted") end
+  if opts.compact then
+    for _,item in ipairs({{"5h",l.five_hour},{"7d",l.seven_day},{"CTX",l.context}}) do
+      local m=M.metric(item[2],now,stale_after)
+      local label=item[1].." "..m.label
+      if m.remaining then
+        local d=math.floor(m.remaining/86400)
+        local h=math.floor(m.remaining%86400/3600)
+        local min=math.floor(m.remaining%3600/60)
+        label=label.."  "..(d>0 and ("%dd %dh"):format(d,h) or ("%dh %02dm"):format(h,min))
+      elseif m.size then label=label.." / "..fmt(m.size) end
+      add(label,m.group)
+      if width>=6 then
+        local cells=math.min(width-2,28)
+        local count=m.pct and math.floor(m.pct*cells/100+0.5) or 0
+        local bar="["..filled:rep(count)..empty:rep(cells-count).."]"
+        out[#out+1]={text=bar,group=m.group,segments={{start=1+count*#filled,finish=#bar-1,group="ClaudeUsageMuted"}}}
+      end
+    end
+  else
   blank()
   section("Session / 5h",l.five_hour)
   section("Weekly / 7d",l.seven_day)
   section("Context window",l.context)
+  end
   add("TODAY / LOCAL TOKENS","ClaudeUsageHeading")
   local t=state.totals or {}
   local current=state.updated_at and (not state.diagnostics or state.diagnostics.root_available) and (state.analytics and state.analytics.day or os.date("%Y-%m-%d",state.updated_at))==os.date("%Y-%m-%d",now)
@@ -84,6 +104,11 @@ function M.render(state,opts)
     else add(label);add(v) end
   end
   stat("Total","total");stat("Requests","requests")
+  if opts.compact then
+    add("~ stale/estimate | -- unknown","ClaudeUsageMuted")
+    add("r refresh | c expand | q close","ClaudeUsageMuted")
+    return out
+  end
   stat("Input","input");stat("Output","output")
   stat("Cache creation","cache_creation");stat("Cache read","cache_read")
   blank()

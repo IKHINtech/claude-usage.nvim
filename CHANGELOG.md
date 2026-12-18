@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — Integrated Sidebar & UX Improvements (2026-12-18, candidate)
+
+- Native integrated panel below Snacks Explorer split root, neo-tree or nvim-tree; fall back to standard sidebar when no appropriate anchor exists.
+- Automatic compact usage and Orbit Room, plus manual compact toggle.
+- Page menu with keyboard/mouse navigation; existing shortcuts retained.
+- Optional once-per-terminal auto-open without focus stealing and local layout preference persistence.
+- Added Explorer detection, render and native split/terminal lifecycle regression tests; actual LazyVim Explorer acceptance remains required.
+
 ## GitHub publication preparation (2026-12-17)
 
 - Public README, complete user guide, remote LazyVim spec for IKHINtech/claude-usage.nvim, contribution and security policies, issue/PR templates.

@@ -5,6 +5,7 @@ python3 -m unittest discover -s tests -v
 if command -v nvim >/dev/null 2>&1; then
   for test in tests/test_*.lua; do nvim --headless -u NONE -l tests/standalone.lua "$test"; done
   nvim --headless -u NONE -l tests/headless.lua
+  nvim --headless -u NONE -l tests/sidebar_headless.lua
   if [ -n "${CLAUDE_USAGE_TEST_LAZY:-}" ] && [ -n "${CLAUDE_USAGE_TEST_LUALINE:-}" ]; then
     nvim --headless -u NONE -l tests/lazy_headless.lua
   else

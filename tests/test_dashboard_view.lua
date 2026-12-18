@@ -37,3 +37,15 @@ assert(text(v.render({},{width=52,now=now})):find("Unavailable",1,true))
 assert(not text(v.render(state,{width=52,now=now+86400})):find("2,480,000",1,true))
 print("PASS dashboard render: width, ASCII/Unicode, thresholds, countdown, stale, expired, missing and day rollover")
 print(s)
+local compact_view=require("claude-usage.dashboard_view")
+local compact_rows=compact_view.render({limits={five_hour={updated_at=100,used_percentage=0,resets_at=4000}},partial=true,updated_at=100,totals={total=123,requests=2}}, {width=28,now=100,compact=true})
+local compact_text={}
+for _,row in ipairs(compact_rows) do
+  assert(#row.text<=28)
+  compact_text[#compact_text+1]=row.text
+end
+compact_text=table.concat(compact_text,"\n")
+assert(compact_text:find("5h 0%%") and compact_text:find("7d Unavailable",1,true))
+assert(compact_text:find("Total") and compact_text:find("Partial"))
+assert(not compact_text:find("Cache creation",1,true))
+print("PASS compact usage preserves zero versus unavailable and partial flag")

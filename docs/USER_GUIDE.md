@@ -1,4 +1,4 @@
-# claude-usage.nvim v1.0.0 — Phase 8
+# claude-usage.nvim v1.1.0 — User guide
 
 Native Neovim Lua usage monitor for Claude Code. This independent project focuses on monitoring, without copying the VS Code extension's artwork, interface, games, or source code.
 
@@ -129,6 +129,8 @@ vim.o.statusline = "%!v:lua.require('claude-usage').native_statusline()"
 | `:ClaudeUsageAccount [name]` | Choose/switch monitoring profile |
 | `:ClaudeUsageWorkspace [name or path]` | Choose/filter workspace |
 | `:ClaudeUsageSidebar` | Open docked sidebar |
+| `:ClaudeUsageIntegrated` | Open below the active Explorer |
+| `:ClaudeUsageMenu` | Select dashboard page |
 | `:ClaudeUsageToggle` | Toggle the dashboard |
 | `:ClaudeUsageClose` | Close the dashboard |
 | `:ClaudeUsageSummary` | Show the Phase 1 notification summary |
@@ -349,7 +351,7 @@ On initial scan, retained local usage from the preceding seven calendar dates (i
 - `scanner = { max_line_bytes = 8 * 1024 * 1024 }`: optionally adjust the maximum JSONL line size. Larger limits can increase CPU/memory usage. Restart/reindex after adjustments.
 - Invalid setup options are validated before replacing the working engine. The UI uses read-only internal view snapshots to avoid deep copying large analytics and crew histories every second.
 
-See [RELEASE.md](../RELEASE.md) for the exact release gate, GitHub instructions and target-machine acceptance checks. The packaged source is versioned 1.0.0, but CI and native runtime checks must pass before labeling a public release stable.
+See [RELEASE.md](../RELEASE.md) for the exact release gate, GitHub instructions and target-machine acceptance checks. The packaged source is versioned 1.1.0; CI and native runtime checks must pass before labeling the release stable. See the README integrated sidebar section for new configuration.
 
 ## Tests
 

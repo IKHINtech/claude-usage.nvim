@@ -31,7 +31,9 @@ def main():
         errors.append(f"Missing required indexed file: {missing}")
     for name in sorted(names):
         path = pathlib.PurePosixPath(name)
-        if not (name in ROOT_FILES or (
+        preview = (len(path.parts) == 3 and path.parts[:2] == ("docs", "previews")
+                   and path.suffix == ".png" and re.fullmatch(r"[a-z0-9_]+\.png", path.name))
+        if not (preview or name in ROOT_FILES or (
             len(path.parts) > 1 and path.parts[0] in DIRS and path.suffix in SUFFIXES
             and all(not part.startswith(".") for part in path.parts[1:])
         )):
@@ -43,7 +45,15 @@ def main():
             errors.append(f"Non-regular indexed file: {name}")
             continue
         data = git("show", ":" + name)
-        if len(data) > 2 * 1024 * 1024 or b"\0" in data:
+        if preview:
+            # Only bounded PNG documentation assets are exempt from the text-only policy.
+            # Header checks are not a general image/secret scanner.
+            if (len(data) > 2 * 1024 * 1024 or len(data) < 33
+                or data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+                or not 1 <= int.from_bytes(data[16:20], "big") <= 4096
+                or not 1 <= int.from_bytes(data[20:24], "big") <= 4096):
+                errors.append(f"Invalid or oversized preview PNG: {name}")
+        elif len(data) > 2 * 1024 * 1024 or b"\0" in data:
             errors.append(f"Unexpected binary/large indexed file: {name}")
         if any(pattern.search(data) for pattern in MARKERS):
             errors.append(f"Possible credential in indexed file: {name}")
