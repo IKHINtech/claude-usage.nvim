@@ -1,20 +1,35 @@
-# claude-usage.nvim v1.0.0-rc.1
+# claude-usage.nvim v1.0.0
 
-First public release candidate for the v1.0.0 line.
+The first stable release of claude-usage.nvim, a native Claude Code usage monitor for Neovim and LazyVim.
 
-## Highlights
+## Features
 
-- Native usage dashboard, floating window, sidebar and optional Lualine integration.
-- Local hourly and seven-day token analytics, model/project breakdown and API-equivalent cost estimate.
-- Transcript-based subagent monitor, quota forecast, notifications and profile/workspace selection.
-- Original Orbit Room with activity visualization, locally persisted date-based XP, levels and achievements.
-- Bounded transcript parser, recovery from malformed data, reindex command and native Neovim health checks.
-- Local-only monitoring: no direct API calls, credential access or automated settings edits.
+- Session (5-hour) and weekly (7-day) usage monitoring.
+- Context window monitoring.
+- Daily and weekly token analytics.
+- Model and project breakdown.
+- Subagent monitoring.
+- Usage forecasting and notifications.
+- Multi-account profiles and workspace filtering.
+- Floating dashboard and docked sidebar.
+- Orbit Room with animated mascot, XP, levels, streaks and achievements.
+- Optional Lualine integration.
+- Native health checks and transcript recovery.
 
-## Installation
+## Compatibility
 
-See the README and examples/lazyvim-github.lua. This candidate is intended for early testing; stable release is gated on CI and manual runtime validation. If migrating from the earlier local install, regenerate the optional bridge with :ClaudeUsageSetup.
+- Neovim 0.10+
+- LazyVim and lazy.nvim
+- Linux and macOS
+
+All four GitHub Actions compatibility jobs passed.
+
+## Privacy
+
+All monitoring is performed locally. No credential extraction, external telemetry, or additional API requests.
 
 ## Known limitations
 
-Agent status is inferred, not a process heartbeat. Rate-limit data depends on the Claude statusline. Local transcripts may be incomplete. Forecast history remains last-writer-wins across simultaneous Neovim instances. Neovim 0.10+ Linux/macOS are intended targets, not a completed compatibility certification. Windows remains unverified.
+Usage limits depend on data provided by Claude Code. Agent activity is inferred from local transcripts, and malformed transcript records may result in partial usage totals.
+
+Released under the MIT License.

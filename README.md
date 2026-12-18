@@ -95,6 +95,10 @@ For all lazy commands, profile examples and an append-only Lualine integration, 
 
 For offline/local installation, use [examples/lazyvim.lua](examples/lazyvim.lua) and the [full user guide](docs/USER_GUIDE.md#install-locally-linux--macos).
 
+**Release status:** v1.0.0 Stable.
+Validated with Neovim 0.10.4 and stable on Linux and macOS
+via GitHub Actions, including lazy.nvim and Lualine integration.
+
 ## Enable Claude usage limits (optional)
 
 1. Run `:ClaudeUsageSetup` in Neovim.
@@ -106,23 +110,28 @@ For offline/local installation, use [examples/lazyvim.lua](examples/lazyvim.lua)
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `:ClaudeUsage` | Open usage dashboard |
-| `:ClaudeUsageAnalytics` | Analytics pages |
-| `:ClaudeUsageAgents` | Agent monitor |
-| `:ClaudeUsageForecast` | Forecast and targets |
-| `:ClaudeUsageAccounts` | Profile/workspace panel |
-| `:ClaudeUsageAccount [name]` | Switch monitoring profile |
-| `:ClaudeUsageWorkspace [name/path]` | Select workspace filter |
-| `:ClaudeUsageRoom` | Orbit Room |
-| `:ClaudeUsageToggle` | Toggle panel |
-| `:ClaudeUsageFloat` / `:ClaudeUsageSidebar` | Switch presentation |
-| `:ClaudeUsageRefresh` / `:ClaudeUsageReindex` | Refresh / rebuild transcript index |
-| `:ClaudeUsageSetup` | Print statusline bridge config |
-| `:ClaudeUsageHealth` / `:checkhealth claude-usage` | Diagnostics |
+| Command                                            | Description                        |
+| -------------------------------------------------- | ---------------------------------- |
+| `:ClaudeUsage`                                     | Open usage dashboard               |
+| `:ClaudeUsageAnalytics`                            | Analytics pages                    |
+| `:ClaudeUsageAgents`                               | Agent monitor                      |
+| `:ClaudeUsageForecast`                             | Forecast and targets               |
+| `:ClaudeUsageAccounts`                             | Profile/workspace panel            |
+| `:ClaudeUsageAccount [name]`                       | Switch monitoring profile          |
+| `:ClaudeUsageWorkspace [name/path]`                | Select workspace filter            |
+| `:ClaudeUsageRoom`                                 | Orbit Room                         |
+| `:ClaudeUsageToggle`                               | Toggle panel                       |
+| `:ClaudeUsageFloat` / `:ClaudeUsageSidebar`        | Switch presentation                |
+| `:ClaudeUsageRefresh` / `:ClaudeUsageReindex`      | Refresh / rebuild transcript index |
+| `:ClaudeUsageSetup`                                | Print statusline bridge config     |
+| `:ClaudeUsageHealth` / `:checkhealth claude-usage` | Diagnostics                        |
 
 Dashboard keys: `1`–`9` switch pages, `r` refreshes, `s` toggles sidebar/float, `p` selects profile, `w` selects workspace, `q` or Esc closes, `?` shows help. No default global keymaps.
+
+[![CI](https://github.com/IKHINtech/claude-usage.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/IKHINtech/claude-usage.nvim/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/IKHINtech/claude-usage.nvim)](https://github.com/IKHINtech/claude-usage.nvim/releases/latest)
+![Neovim](https://img.shields.io/badge/Neovim-0.10%2B-green)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
 ## Privacy and limitations
 
