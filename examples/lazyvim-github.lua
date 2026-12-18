@@ -5,14 +5,14 @@ return {
   {
     repository,
     branch = "main",
-    -- After a release exists, replace branch with tag = "v1.0.0-rc.1" or "v1.0.0".
+    -- After a release exists, replace branch with tag = "v1.0.0-rc.1" or "v1.1.0" when published.
     name = "claude-usage.nvim",
     main = "claude-usage",
     event = "VeryLazy",
     cmd = {
       "ClaudeUsage","ClaudeUsageAnalytics","ClaudeUsageAgents","ClaudeUsageForecast","ClaudeUsageAccounts","ClaudeUsageRoom","ClaudeUsageAccount","ClaudeUsageWorkspace","ClaudeUsageFloat","ClaudeUsageSidebar",
       "ClaudeUsageToggle","ClaudeUsageClose","ClaudeUsageSummary","ClaudeUsageRefresh","ClaudeUsageReindex",
-      "ClaudeUsageSetup","ClaudeUsageHealth",
+      "ClaudeUsageSetup","ClaudeUsageHealth","ClaudeUsageIntegrated","ClaudeUsageMenu",
     },
     -- No default global shortcuts: previous <leader>cs is used by LazyVim.
     -- Uncomment/add your own after checking :map.
@@ -29,7 +29,8 @@ return {
       -- },
       -- active_profile = "personal",
       workspace = "all",
-      dashboard = { style = "float", width = 52, height = 29, sidebar_width = 40 },
+      dashboard = { style = "float", width = 52, height = 29, sidebar_width = 40,
+        integrated_height = 16, compact = "auto", auto_open = false, remember_layout = false },
       pricing = { enabled = true, rates = {} },
       monitoring = { enabled = true, daily_target_tokens = 0, notifications = { enabled = true, thresholds = {50,80,95} } },
       agents = { enabled = true, history_hours = 24, stale_after = 600, show_statusline = true },

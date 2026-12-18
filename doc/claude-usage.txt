@@ -1,4 +1,4 @@
-*claude-usage.txt*       Claude Usage for Neovim (v1.0.0)
+*claude-usage.txt*       Claude Usage for Neovim (v1.1.0)
 
 1. SETUP                                              *claude-usage-setup*
 
@@ -30,6 +30,8 @@ to merge manually into Claude's existing settings.json.
 :ClaudeUsageAnalytics  Open analytics (seven local days).
 :ClaudeUsageFloat      Open floating dashboard.
 :ClaudeUsageSidebar    Open docked sidebar.
+:ClaudeUsageIntegrated Open beneath supported visible Explorer.
+:ClaudeUsageMenu       Select a dashboard page.
 :ClaudeUsageToggle     Toggle dashboard.
 :ClaudeUsageClose      Close dashboard.
 :ClaudeUsageSummary    Show notification summary.

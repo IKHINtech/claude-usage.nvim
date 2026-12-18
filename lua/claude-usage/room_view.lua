@@ -37,7 +37,7 @@ function M.render(state,opts)
     or busy and "Activity observed ~" or unknown>0 and "Activity uncertain" or "No recent work signal"
   blank()
   local tone=busy and "ClaudeUsageNormal" or (not observed or unknown>0) and "ClaudeUsageWarning" or "ClaudeUsageMuted"
-  if width>=24 and room.theme~="minimal" then
+  if not opts.compact and width>=24 and room.theme~="minimal" then
     local function wall(content,group)
       add((" |%-20s|"):format(content),group)
     end
@@ -52,7 +52,7 @@ function M.render(state,opts)
   end
   add(status,tone)
   if observed then
-    if room.theme~="minimal" and width>=32 then
+    if not opts.compact and room.theme~="minimal" and width>=32 then
       local seats={}
       for i=1,3 do seats[i]=i<=active and "[A~]" or "[--]" end
       add("Crew desks: "..table.concat(seats," ")..(active>3 and (" +"..(active-3)) or ""),active>0 and "ClaudeUsageNormal" or "ClaudeUsageMuted")

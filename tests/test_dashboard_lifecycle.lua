@@ -14,6 +14,7 @@ function api.nvim_open_win(b,_,conf)local k=id();windows[k]={buf=b,conf=conf};re
 function api.nvim_win_get_tabpage()return 1 end
 function api.nvim_get_current_tabpage()return 1 end
 function api.nvim_win_get_width(w)return windows[w].conf.width end
+function api.nvim_win_get_height(w)return windows[w].conf.height or 40 end
 function api.nvim_win_call(_,cb)return cb() end
 function api.nvim_buf_set_lines(b,_,_,_,lines)buffers[b]=lines end
 function api.nvim_buf_clear_namespace()end

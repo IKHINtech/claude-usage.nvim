@@ -1,4 +1,4 @@
-local M = { version = "1.0.0" }
+local M = { version = "1.1.0" }
 local usage = require("claude-usage.usage")
 local transcripts = require("claude-usage.transcripts")
 local rates = require("claude-usage.rate_limits")
@@ -10,7 +10,7 @@ local progress_store=require("claude-usage.progression_store")
 local progress_by_profile,progress_days,progress_signature,progress_error
 local uv = vim.uv
 local defaults = { refresh_interval = 30, stale_after = 900, python = "python3",
-  config_dir = nil, cache_dir = nil, scanner={max_line_bytes=8*1024*1024}, profiles={}, active_profile=nil, workspace="all", persist_forecast=true, room=progression.defaults, monitoring = monitor.defaults, agents = { enabled=true, history_hours=24, stale_after=600, session_stale_after=150, session_tool_stale_after=600, show_statusline=true }, pricing = { enabled = true, rates = {} }, dashboard = { style = "float", width = 52, height = 29, sidebar_width = 40, side = "right", border = "rounded", unicode = true } }
+  config_dir = nil, cache_dir = nil, scanner={max_line_bytes=8*1024*1024}, profiles={}, active_profile=nil, workspace="all", persist_forecast=true, room=progression.defaults, monitoring = monitor.defaults, agents = { enabled=true, history_hours=24, stale_after=600, session_stale_after=150, session_tool_stale_after=600, show_statusline=true }, pricing = { enabled = true, rates = {} }, dashboard = { style = "float", width = 52, height = 29, sidebar_width = 40, integrated_height = 16, compact = "auto", auto_open = false, remember_layout = false, side = "right", border = "rounded", unicode = true } }
 local state = { totals = usage.zero(), limits = {}, running = false }
 local cfg, scanner, timer, generation, monitoring
 local profiles,names,active,scope,workspace_value,history_signature,history_error,workspace_selections
@@ -148,9 +148,11 @@ function M.setup(opts)
   assert(candidate.agents.history_hours<=168,"agents.history_hours must be <=168")
   local d=candidate.dashboard
   assert(type(d)=="table","dashboard must be a table")
-  assert(d.style=="float" or d.style=="sidebar","dashboard.style must be float or sidebar")
+  assert(require("claude-usage.layout").valid_mode(d.style),"dashboard.style must be float, sidebar or integrated")
+  assert(d.compact=="auto" or type(d.compact)=="boolean","dashboard.compact must be auto or boolean")
+  for _,k in ipairs({"auto_open","remember_layout"}) do assert(type(d[k])=="boolean","invalid dashboard."..k) end
   assert(d.side=="left" or d.side=="right","dashboard.side must be left or right")
-  for _,k in ipairs({"width","height","sidebar_width"}) do
+  for _,k in ipairs({"width","height","sidebar_width","integrated_height"}) do
     assert(type(d[k])=="number" and d[k]>=1 and d[k]<math.huge,"invalid dashboard."..k)
     d[k]=math.floor(d[k])
   end
@@ -172,6 +174,7 @@ function M.setup(opts)
   workspace_selections={}
   progress_by_profile={}
   activate(selected,candidate.workspace)
+  if d.auto_open or old_dashboard then require("claude-usage.dashboard").configure_auto(d.auto_open) end
 
 end
 local function view_data(page)
@@ -314,6 +317,8 @@ function M.analytics() return require("claude-usage.dashboard").open(nil,M.dashb
 function M.agents() return require("claude-usage.dashboard").open(nil,M.dashboard_options(),"agents") end
 function M.forecast() return require("claude-usage.dashboard").open(nil,M.dashboard_options(),"forecast") end
 function M.room() return require("claude-usage.dashboard").open(nil,M.dashboard_options(),"room") end
+function M.integrated() return require("claude-usage.dashboard").open("integrated",M.dashboard_options()) end
+function M.menu() return require("claude-usage.dashboard").menu(M.dashboard_options()) end
 function M.sidebar() return require("claude-usage.dashboard").open("sidebar",M.dashboard_options()) end
 function M.float() return require("claude-usage.dashboard").open("float",M.dashboard_options()) end
 function M.toggle() return require("claude-usage.dashboard").toggle(nil,M.dashboard_options()) end

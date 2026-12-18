@@ -2,7 +2,7 @@
 
 Native Neovim usage monitor for Claude Code, designed to fit into a terminal-first workflow and LazyVim.
 
-**Release status:** v1.0.0 source candidate. Native Neovim and LazyVim acceptance and the GitHub Actions matrix must pass before the first stable release. This is an independent community project; it is not affiliated with or endorsed by Anthropic, Claude Code, or the Crab Usage VS Code extension.
+**Development:** v1.1.0 — Integrated Sidebar & UX Improvements. Run the CI matrix and target-machine Explorer acceptance before publishing this version. This is an independent community project; it is not affiliated with or endorsed by Anthropic, Claude Code, or the Crab Usage VS Code extension.
 
 ## Features
 
@@ -79,7 +79,7 @@ return {
   {
     "IKHINtech/claude-usage.nvim",
     main = "claude-usage",
-    branch = "main", -- preview; replace with tag = "v1.0.0" once stable is released
+    branch = "main", -- replace with tag = "v1.1.0" once published
     event = "VeryLazy",
     cmd = { "ClaudeUsage", "ClaudeUsageRoom", "ClaudeUsageSetup", "ClaudeUsageHealth" },
     opts = {
@@ -95,9 +95,39 @@ For all lazy commands, profile examples and an append-only Lualine integration, 
 
 For offline/local installation, use [examples/lazyvim.lua](examples/lazyvim.lua) and the [full user guide](docs/USER_GUIDE.md#install-locally-linux--macos).
 
-**Release status:** v1.0.0 Stable.
-Validated with Neovim 0.10.4 and stable on Linux and macOS
-via GitHub Actions, including lazy.nvim and Lualine integration.
+The v1.0.0 baseline passed the Linux/macOS Neovim compatibility matrix. v1.1.0 adds a new integration test and requires fresh acceptance.
+
+## Integrated sidebar & UX (v1.1.0)
+
+Open your Explorer, then run `:ClaudeUsageIntegrated`. The plugin attaches a native
+horizontal split **below** a supported visible Explorer (Snacks Explorer split root,
+neo-tree or nvim-tree), without replacing its buffer. If no suitable split exists,
+or the Explorer is too short, it opens the normal side panel instead. Closing the
+attached Explorer also closes the usage panel. Floating Explorer layouts are not anchors.
+
+Recommended configuration for LazyVim (merge into your existing plugin opts):
+
+```lua
+dashboard = {
+  style = "integrated", -- "float" and "sidebar" remain supported
+  integrated_height = 16,
+  sidebar_width = 36,   -- fallback width
+  side = "right",       -- fallback side
+  compact = "auto",     -- true, false, or auto for small/integrated panels
+  auto_open = false,   -- opt in: a newly visible terminal running claude
+  remember_layout = false, -- opt in: last mode and per-mode dimensions
+},
+```
+
+Compact usage shows quota, context, total and requests; press `c` to expand
+and see the full breakdown. All pages remain scrollable. Click the Menu row
+(if Neovim mouse input is enabled), press Enter on it, or use `m`.
+With auto-open enabled, only a terminal whose command is directly `claude`
+(or its executable path) is detected, once per buffer, without stealing focus.
+External terminals and shell-launched Claude processes are not detected.
+Layout preferences store only dimensions and mode in
+`stdpath("cache")/claude-usage-layout.json`; an explicit mode command overrides
+the saved mode, and configured side still controls standalone docking.
 
 ## Enable Claude usage limits (optional)
 
@@ -122,11 +152,13 @@ via GitHub Actions, including lazy.nvim and Lualine integration.
 | `:ClaudeUsageRoom`                                 | Orbit Room                         |
 | `:ClaudeUsageToggle`                               | Toggle panel                       |
 | `:ClaudeUsageFloat` / `:ClaudeUsageSidebar`        | Switch presentation                |
+| `:ClaudeUsageIntegrated`                          | Open below an active Explorer      |
+| `:ClaudeUsageMenu`                                | Choose a dashboard page             |
 | `:ClaudeUsageRefresh` / `:ClaudeUsageReindex`      | Refresh / rebuild transcript index |
 | `:ClaudeUsageSetup`                                | Print statusline bridge config     |
 | `:ClaudeUsageHealth` / `:checkhealth claude-usage` | Diagnostics                        |
 
-Dashboard keys: `1`–`9` switch pages, `r` refreshes, `s` toggles sidebar/float, `p` selects profile, `w` selects workspace, `q` or Esc closes, `?` shows help. No default global keymaps.
+Dashboard keys: `1`–`9` switch pages, `r` refreshes, `s` toggles sidebar/float, `i` switches integrated/sidebar, `c` toggles compact, `m` opens the navigation menu, `p` selects profile, `w` selects workspace, `q` or Esc closes, `?` shows help. No default global keymaps.
 
 [![CI](https://github.com/IKHINtech/claude-usage.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/IKHINtech/claude-usage.nvim/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/IKHINtech/claude-usage.nvim)](https://github.com/IKHINtech/claude-usage.nvim/releases/latest)
